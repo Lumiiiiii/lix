@@ -4014,3 +4014,417 @@ footer {
 
 
 
+
+
+/* =========================================
+   Chat Relationship Statistics Journey
+   ========================================= */
+.chat-journey-section {
+  max-width: 960px;
+  margin: 60px auto 80px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.journey-block {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.journey-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.journey-kicker {
+  display: block;
+  text-align: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-glow);
+  margin-bottom: 10px;
+}
+
+.journey-title {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #a5d8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.journey-intro {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--text-dim);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.journey-subtitle {
+  text-align: center;
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  margin-bottom: 8px;
+  color: var(--text-color);
+}
+
+.journey-desc {
+  text-align: center;
+  color: var(--text-dim);
+  margin-bottom: 26px;
+  font-size: 0.98rem;
+}
+
+/* 2. Main Stats */
+.journey-hero-stat {
+  padding: 36px 24px;
+  text-align: center;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 40px rgba(0, 102, 255, 0.12);
+}
+
+.journey-hero-label {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+}
+
+.journey-hero-number {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #ffffff 10%, var(--accent-glow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.journey-hero-sub {
+  font-size: 0.98rem;
+  color: var(--text-dim);
+}
+
+.journey-hero-sub strong {
+  color: var(--text-color);
+}
+
+.journey-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.journey-stat-card {
+  padding: 24px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: var(--transition-smooth);
+}
+
+.journey-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 204, 255, 0.35);
+}
+
+.journey-stat-wide {
+  grid-column: 1 / -1;
+}
+
+.journey-stat-val {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.journey-stat-lbl {
+  font-size: 0.92rem;
+  color: var(--text-dim);
+}
+
+/* 3. Who writes more? */
+.compare-card {
+  padding: 28px 24px;
+}
+
+.compare-headers {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.compare-person {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.compare-person.right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.compare-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.compare-count {
+  font-size: 0.98rem;
+  color: var(--text-color);
+}
+
+.compare-pct {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.compare-bar-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  display: flex;
+}
+
+.compare-bar-lumi {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.compare-bar-linda {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+  transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 4. Words Cloud */
+.words-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.word-pill {
+  padding: 14px 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: var(--transition-smooth);
+}
+
+.word-pill:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: rgba(0, 204, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 102, 255, 0.2);
+}
+
+.word-text {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.word-lg .word-text { font-size: 1.45rem; }
+.word-md .word-text { font-size: 1.2rem; }
+.word-sm .word-text { font-size: 1.05rem; }
+.word-xs .word-text { font-size: 0.98rem; }
+
+.word-num {
+  font-size: 0.82rem;
+  color: var(--accent-glow);
+}
+
+/* 5. Hours Chart */
+.hours-card {
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hour-row {
+  display: grid;
+  grid-template-columns: 76px 1fr 72px;
+  align-items: center;
+  gap: 14px;
+}
+
+.hour-label {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-dim);
+}
+
+.hour-peak .hour-label {
+  color: var(--accent-glow);
+  font-weight: 700;
+}
+
+.hour-bar-wrap {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.hour-bar {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 102, 255, 0.55), rgba(0, 204, 255, 0.75));
+  transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hour-bar.peak {
+  background: linear-gradient(90deg, #0066ff, #00ccff, #a5f3fc);
+  box-shadow: 0 0 16px rgba(0, 204, 255, 0.55);
+}
+
+.hour-val {
+  text-align: right;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+/* 6. Records */
+.records-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.record-card {
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  transition: var(--transition-smooth);
+}
+
+.record-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 204, 255, 0.35);
+}
+
+.record-tag {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.record-main {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.record-sub {
+  font-size: 0.9rem;
+  color: var(--accent-glow);
+}
+
+/* 7. White Heart Showcase */
+.white-heart-showcase {
+  padding: 38px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 6vw, 64px);
+}
+
+.heart-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 90px;
+}
+
+.heart-person {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.heart-count {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.heart-unit {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.heart-center {
+  font-size: clamp(3.5rem, 10vw, 5.2rem);
+  line-height: 1;
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.45));
+  animation: whiteHeartPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes whiteHeartPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.35));
+  }
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 36px rgba(255, 255, 255, 0.75));
+  }
+}
+
+.journey-footnote {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  opacity: 0.75;
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .journey-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .hour-row {
+    grid-template-columns: 64px 1fr 60px;
+    gap: 10px;
+  }
+}

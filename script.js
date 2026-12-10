@@ -1674,3 +1674,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+
+// =========================================
+// Chat Relationship Statistics Journey & Secret Board Toggle
+// =========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const goToChatStatsBtn = document.getElementById('go-to-chat-stats-btn');
+    const chatJourneySection = document.getElementById('chat-stats-journey');
+    if (goToChatStatsBtn && chatJourneySection) {
+        goToChatStatsBtn.addEventListener('click', () => {
+            chatJourneySection.scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+
+    const toggleSecretBoardBtn = document.getElementById('toggle-secret-board-btn');
+    const secretBoard = document.getElementById('secret-board');
+    if (toggleSecretBoardBtn && secretBoard) {
+        toggleSecretBoardBtn.addEventListener('click', () => {
+            const isHidden = secretBoard.classList.toggle('hidden');
+            if (!isHidden) {
+                toggleSecretBoardBtn.textContent = 'Nascondi chat per pensieri';
+                secretBoard.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                toggleSecretBoardBtn.textContent = 'Apri chat per pensieri 💬';
+            }
+        });
+    }
+
+    const journeyBlocks = document.querySelectorAll('.journey-block');
+    if (journeyBlocks.length > 0) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const block = entry.target;
+                block.classList.add('visible');
+
+                // Animate counters inside this block
+                block.querySelectorAll('.journey-count').forEach((el) => {
+                    if (!el.dataset.animated) {
+                        el.dataset.animated = 'true';
+                        animateSingleCounter(el);
+                    }
+                });
+
+                // Animate progress/comparison bars inside this block
+                block.querySelectorAll('[data-width]').forEach((bar) => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+
+                obs.unobserve(block);
+            });
+        }, { threshold: 0.18 });
+
+        journeyBlocks.forEach((block) => observer.observe(block));
+    }
+});

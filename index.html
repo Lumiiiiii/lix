@@ -162,20 +162,225 @@
                 </div>
             </div>
 
-            <div style="text-align: center; margin-top: 30px;">
+            <div
+                style="text-align: center; margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
                 <button id="format-btn" class="reveal-btn"
                     style="margin-top: 0; font-size: 1rem; padding: 10px 20px;">Converti in: Soli Mesi</button>
+                <button id="go-to-chat-stats-btn" class="reveal-btn"
+                    style="margin-top: 0; font-size: 1rem; padding: 10px 20px;">vedi statistiche chat</button>
             </div>
 
             <div class="scroll-indicator"
-                onclick="document.getElementById('secret-board').scrollIntoView({behavior: 'smooth'})">
+                onclick="document.getElementById('chat-stats-journey').scrollIntoView({behavior: 'smooth'})">
                 <span class="scroll-text">Scorri verso il basso</span>
                 <div class="scroll-arrow">↓</div>
             </div>
         </section>
 
-        <!-- Secret Message Board -->
-        <section id="secret-board" style="margin-top: 40px; margin-bottom: 60px;">
+        <!-- Chat Relationship Statistics Journey -->
+        <section id="chat-stats-journey" class="chat-journey-section">
+            <!-- 1. Romantic Intro -->
+            <div class="journey-block journey-reveal">
+                <span class="journey-kicker">WhatsApp &amp; Telegram</span>
+                <h2 class="journey-title">La nostra storia in numeri 🤍</h2>
+                <p class="journey-intro">
+                    Ogni messaggio è stato un piccolo filo che ci ha tenuti vicini, giorno dopo giorno,
+                    trasformando la distanza in presenza.
+                </p>
+            </div>
+
+            <!-- 2. Main Stats -->
+            <div class="journey-block journey-reveal">
+                <div class="journey-hero-stat glass">
+                    <span class="journey-hero-label">Messaggi totali scambiati</span>
+                    <span class="journey-hero-number journey-count" data-target="156064">0</span>
+                    <span class="journey-hero-sub">circa <strong class="journey-count" data-target="386436">0</strong>
+                        parole scritte insieme</span>
+                </div>
+
+                <div class="journey-stats-grid">
+                    <div class="journey-stat-card glass">
+                        <span class="journey-stat-val journey-count" data-target="80985">0</span>
+                        <span class="journey-stat-lbl">Messaggi di Lumi</span>
+                    </div>
+                    <div class="journey-stat-card glass">
+                        <span class="journey-stat-val journey-count" data-target="75079">0</span>
+                        <span class="journey-stat-lbl">Messaggi di Linda</span>
+                    </div>
+                    <div class="journey-stat-card glass">
+                        <span class="journey-stat-val journey-count" data-target="146788"
+                            style="color: #4ade80;">0</span>
+                        <span class="journey-stat-lbl">Messaggi WhatsApp</span>
+                    </div>
+                    <div class="journey-stat-card glass">
+                        <span class="journey-stat-val journey-count" data-target="9276" style="color: #38bdf8;">0</span>
+                        <span class="journey-stat-lbl">Messaggi Telegram</span>
+                    </div>
+                    <div class="journey-stat-card glass journey-stat-wide">
+                        <span class="journey-stat-val journey-count" data-target="373">0</span>
+                        <span class="journey-stat-lbl">Giorni con almeno un messaggio</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Who writes more? -->
+            <div class="journey-block journey-reveal">
+                <h3 class="journey-subtitle">Chi scrive di più?</h3>
+                <p class="journey-desc">Non è una gara, ma la prova di quanto ci siamo cercati entrambi.</p>
+
+                <div class="compare-card glass">
+                    <div class="compare-headers">
+                        <div class="compare-person">
+                            <span class="compare-name" style="color: #60a5fa;">Lumi</span>
+                            <span class="compare-count"><span class="journey-count" data-target="80985">0</span>
+                                messaggi</span>
+                            <span class="compare-pct">51,9% del totale</span>
+                        </div>
+                        <div class="compare-person right">
+                            <span class="compare-name" style="color: #a78bfa;">Linda</span>
+                            <span class="compare-count"><span class="journey-count" data-target="75079">0</span>
+                                messaggi</span>
+                            <span class="compare-pct">48,1% del totale</span>
+                        </div>
+                    </div>
+                    <div class="compare-bar-track">
+                        <div class="compare-bar-lumi" data-width="51.9%"></div>
+                        <div class="compare-bar-linda" data-width="48.1%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Words that represent us -->
+            <div class="journey-block journey-reveal">
+                <h3 class="journey-subtitle">Le parole che ci rappresentano</h3>
+                <p class="journey-desc">Piccoli frammenti di noi, ripetuti centinaia di volte.</p>
+
+                <div class="words-cloud">
+                    <div class="word-pill glass word-lg">
+                        <span class="word-text">"Amore"</span>
+                        <span class="word-num"><span class="journey-count" data-target="2844">0</span> messaggi</span>
+                    </div>
+                    <div class="word-pill glass word-md">
+                        <span class="word-text">"Buongiorno"</span>
+                        <span class="word-num"><span class="journey-count" data-target="616">0</span> messaggi</span>
+                    </div>
+                    <div class="word-pill glass word-md">
+                        <span class="word-text">"Mi manchi"</span>
+                        <span class="word-num"><span class="journey-count" data-target="566">0</span> messaggi</span>
+                    </div>
+                    <div class="word-pill glass word-sm">
+                        <span class="word-text">"Buonanotte"</span>
+                        <span class="word-num"><span class="journey-count" data-target="436">0</span> messaggi</span>
+                    </div>
+                    <div class="word-pill glass word-sm">
+                        <span class="word-text">"Amore mio"</span>
+                        <span class="word-num"><span class="journey-count" data-target="387">0</span> messaggi</span>
+                    </div>
+                    <div class="word-pill glass word-xs">
+                        <span class="word-text">"Ti amo"</span>
+                        <span class="word-num"><span class="journey-count" data-target="178">0</span> messaggi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Our hours -->
+            <div class="journey-block journey-reveal">
+                <h3 class="journey-subtitle">I nostri orari</h3>
+                <p class="journey-desc">
+                    La notte è sempre stata il nostro momento: <strong>mezzanotte</strong> è l'ora in cui ci siamo
+                    scritti di più.
+                </p>
+
+                <div class="hours-card glass">
+                    <div class="hour-row">
+                        <span class="hour-label">22:00</span>
+                        <div class="hour-bar-wrap">
+                            <div class="hour-bar" data-width="49.1%"></div>
+                        </div>
+                        <span class="hour-val journey-count" data-target="10326">0</span>
+                    </div>
+                    <div class="hour-row">
+                        <span class="hour-label">23:00</span>
+                        <div class="hour-bar-wrap">
+                            <div class="hour-bar" data-width="81.8%"></div>
+                        </div>
+                        <span class="hour-val journey-count" data-target="17205">0</span>
+                    </div>
+                    <div class="hour-row hour-peak">
+                        <span class="hour-label">00:00 ✨</span>
+                        <div class="hour-bar-wrap">
+                            <div class="hour-bar peak" data-width="100%"></div>
+                        </div>
+                        <span class="hour-val journey-count" data-target="21037">0</span>
+                    </div>
+                    <div class="hour-row">
+                        <span class="hour-label">01:00</span>
+                        <div class="hour-bar-wrap">
+                            <div class="hour-bar" data-width="58.3%"></div>
+                        </div>
+                        <span class="hour-val journey-count" data-target="12265">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Our records -->
+            <div class="journey-block journey-reveal">
+                <h3 class="journey-subtitle">I nostri record</h3>
+                <div class="records-grid">
+                    <div class="record-card glass">
+                        <span class="record-tag">Giorno con più messaggi</span>
+                        <span class="record-main">30 novembre 2025</span>
+                        <span class="record-sub"><span class="journey-count" data-target="5326">0</span> messaggi</span>
+                    </div>
+                    <div class="record-card glass">
+                        <span class="record-tag">Secondo giorno più intenso</span>
+                        <span class="record-main">25 dicembre 2025</span>
+                        <span class="record-sub"><span class="journey-count" data-target="2671">0</span> messaggi</span>
+                    </div>
+                    <div class="record-card glass">
+                        <span class="record-tag">Mese con più messaggi</span>
+                        <span class="record-main">Dicembre 2025</span>
+                        <span class="record-sub"><span class="journey-count" data-target="32459">0</span>
+                            messaggi</span>
+                    </div>
+                    <div class="record-card glass">
+                        <span class="record-tag">Emoji più utilizzata</span>
+                        <span class="record-main">🤍</span>
+                        <span class="record-sub">da entrambi</span>
+                    </div>
+                    <div class="record-card glass">
+                        <span class="record-tag">Giorni di conversazione</span>
+                        <span class="record-main"><span class="journey-count" data-target="373">0</span></span>
+                        <span class="record-sub">giorni insieme</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Our white heart -->
+            <div class="journey-block journey-reveal">
+                <h3 class="journey-subtitle">Il nostro cuore bianco</h3>
+                <div class="white-heart-showcase glass">
+                    <div class="heart-side">
+                        <span class="heart-person">Lumi</span>
+                        <span class="heart-count journey-count" data-target="1579">0</span>
+                        <span class="heart-unit">volte</span>
+                    </div>
+                    <div class="heart-center" aria-hidden="true">🤍</div>
+                    <div class="heart-side">
+                        <span class="heart-person">Linda</span>
+                        <span class="heart-count journey-count" data-target="2111">0</span>
+                        <span class="heart-unit">volte</span>
+                    </div>
+                </div>
+                <p class="journey-footnote">
+                    *Conteggi preliminari delle esportazioni WhatsApp e Telegram; non rappresentano necessariamente
+                    tutti i contenuti multimediali.
+                </p>
+            </div>
+        </section>
+
+        <!-- Secret Message Board (Hidden by default) -->
+        <section id="secret-board" class="hidden" style="margin-top: 40px; margin-bottom: 60px;">
             <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 10px;">chat per pensieri </h2>
             <p style="text-align: center; color: var(--text-dim); margin-bottom: 40px;">Scrivi qualsiasi cosa</p>
 
@@ -208,7 +413,10 @@
                         <span class="stat-label">messaggi (una media di circa <span class="stat-number mini"
                                 data-target="457">0</span> al giorno)</span>
                         <span class="stat-label" style="margin-top: 8px; font-size: 0.95rem;">
-                            di cui <span class="stat-number mini" data-target="147420" style="color: #4ade80;">0</span> su <span style="color: #4ade80;">WhatsApp</span> e <span class="stat-number mini" data-target="19455" style="color: #38bdf8;">0</span> su <span style="color: #38bdf8;">Telegram</span>
+                            di cui <span class="stat-number mini" data-target="147420" style="color: #4ade80;">0</span>
+                            su <span style="color: #4ade80;">WhatsApp</span> e <span class="stat-number mini"
+                                data-target="19455" style="color: #38bdf8;">0</span> su <span
+                                style="color: #38bdf8;">Telegram</span>
                         </span>
                     </div>
                 </div>
@@ -802,6 +1010,12 @@
                 </div>
             </div>
         </section>
+
+        <div style="text-align: center; margin: 40px 0 20px;">
+            <button id="toggle-secret-board-btn" class="reveal-btn" type="button">
+                Apri chat per pensieri 💬
+            </button>
+        </div>
 
         <section id="final-message" class="credits-section">
             <div class="credits-container">
