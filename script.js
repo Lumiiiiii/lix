@@ -179,33 +179,25 @@ setInterval(updateTimer, 50);
 updateTimer();
 
 // Animated Number Counter Logic
-const speed = 200; // The lower the number, the faster the animation
-
 const animateSingleCounter = (counter) => {
     const target = +counter.getAttribute('data-target');
+    const duration = 1500; // 1.5 seconds linear animation
+    const startTime = performance.now();
 
-    const updateCount = () => {
-        let current = +(counter.getAttribute('data-current') || 0);
+    const updateCount = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const current = Math.floor(progress * target);
 
-        // Slightly faster speed for huge numbers
-        const currentSpeed = target > 1000000 ? 150 : speed;
-        const inc = target / currentSpeed;
+        counter.innerText = current.toLocaleString('it-IT');
 
-        if (current < target) {
-            let nextValue = Math.ceil(current + inc);
-            if (nextValue > target) nextValue = target;
-
-            counter.setAttribute('data-current', nextValue);
-            counter.innerText = nextValue.toLocaleString('it-IT');
-
-            // Call function every ms to update
-            setTimeout(updateCount, 15);
+        if (progress < 1) {
+            requestAnimationFrame(updateCount);
         } else {
             counter.innerText = target.toLocaleString('it-IT');
         }
     };
 
-    updateCount();
+    requestAnimationFrame(updateCount);
 };
 
 const animateTypingText = (element) => {
